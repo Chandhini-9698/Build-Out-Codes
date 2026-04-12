@@ -71,7 +71,6 @@ public class Wrappers {
         WebElement addressDropdown = webDriverWaitElement(By.xpath("//div[@jsname='d9BH4c']/descendant::span[1]"));
         addressDropdown.click();
         WebElement addressValueElement = webDriverWaitElement(By.xpath("//div[contains(@class,'OA0qNb')]//ancestor::span[contains(text(),'"+ addressed +"')]"));
-        //WebDriverWait wait1 = new WebDriverWait(driver, Duration.ofSeconds(2));
         addressValueElement.click();
        
     }
@@ -91,8 +90,8 @@ public class Wrappers {
         timefieldHr.sendKeys(formattedTime);
         timefieldMin.click();
         timefieldMin.sendKeys(formattedTimeMin);
-        driver.findElement(By.xpath("//span[contains(text(),'Submit')]")).click();
-        WebElement successMsg = driver.findElement(By.xpath("//div[contains(text(),'Thanks for your response, Automation Wizard!')]"));
+        driver.findElement(By.xpath("//span[contains(text(),'Отправить')]")).click();
+        WebElement successMsg = webDriverWaitElement(By.xpath("//div[contains(text(),'Thanks for your response, Automation Wizard!')]"));
         String successMsgTxt = successMsg.getText();
         System.out.println("Success Message Text :" + successMsgTxt);
 }
